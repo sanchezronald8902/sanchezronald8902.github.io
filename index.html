@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>兔喜生活_快递代收_社区团购一站式便民服务</title>
+    <meta name="description" content="兔喜生活是中通快递旗下的数字化社区生活服务平台，提供快递代收、社区团购、家政服务等一站式便民服务，高效管理日常收寄件需求，享受优惠团购好物，提升生活品质，欢迎体验兔喜生活。">
+    <meta name="keywords" content="兔喜生活,快递代收,社区团购,中通快递,便民服务,家政服务,生活服务平台">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #524BDB;
+            --accent: #FF6B6B;
+            --bg: #F4F6FB;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-dark: #2D2A32;
+            --text-gray: #6E7191;
+            --radius-card: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 10px 30px rgba(44, 42, 72, 0.08);
+            --max-width: 1200px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #F4F6FB 0%, #E9ECF5 50%, #FDF2F8 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 16px;
+            animation: fadeIn .6s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        canvas#particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            width: 0;
+            transition: width .1s;
+        }
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* ===== 导航栏 ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(108, 99, 255, .12);
+            height: 64px;
+            display: flex;
+            align-items: center;
+        }
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .header-nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .header-nav a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color .25s;
+        }
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+        /* ===== Banner ===== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(120deg, #EEF0FF 0%, #F7E8FF 40%, #FFE9E9 100%);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            padding: 80px 0 40px;
+            overflow: hidden;
+        }
+        .banner::before,
+        .banner::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: .45;
+            animation: glow 6s ease-in-out infinite alternate;
+        }
+        .banner::before {
+            width: 320px;
+            height: 320px;
+            background: var(--primary);
+            top: 10%;
+            left: 5%;
+        }
+        .banner::after {
+            width: 260px;
+            height: 260px;
+            background: var(--accent);
+            bottom: 10%;
+            right: 8%;
+            animation-delay: 3s;
+        }
+        @keyframes glow {
+            0% {
+                transform: scale(1);
+                opacity: .3;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: .55;
+            }
+        }
+        .banner-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .banner-tag {
+            background: #fff;
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 13px;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, .15);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .banner-tag::before {
+            content: "✦";
+            color: var(--accent);
+        }
+        .banner-left h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            line-height: 1.25;
+            color: var(--text-dark);
+        }
+        .banner-desc {
+            color: #7A7F9D;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(108, 99, 255, .18);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: var(--text-dark);
+            backdrop-filter: blur(4px);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform .25s, box-shadow .25s, background .25s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, .3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(108, 99, 255, .35);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid rgba(108, 99, 255, .35);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .computer-window {
+            width: 460px;
+            max-width: 100%;
+            background: #1B1B2F;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, .08);
+            animation: floatY 4s ease-in-out infinite;
+        }
+        @keyframes floatY {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .window-top {
+            display: flex;
+            gap: 6px;
+            padding: 10px 14px;
+            background: #262640;
+        }
+        .window-top span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot.red {
+            background: #FF5F57;
+        }
+        .dot.yellow {
+            background: #FEBC2E;
+        }
+        .dot.green {
+            background: #28C840;
+        }
+        .window-body {
+            display: flex;
+            height: 300px;
+        }
+        .win-sidebar {
+            width: 90px;
+            background: #151528;
+            padding: 16px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .win-logo {
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            background: var(--primary);
+            border-radius: 8px;
+            padding: 6px 4px;
+        }
+        .win-menu {
+            color: #9A9AB5;
+            font-size: 11px;
+            text-align: center;
+            padding: 4px 2px;
+            border-radius: 6px;
+        }
+        .win-menu:hover {
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+        }
+        .win-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1B1B2F;
+        }
+        .ring {
+            width: 120px;
+            height: 120px;
+        }
+        .ring circle:first-of-type {
+            stroke: #333;
+        }
+        .win-stats {
+            width: 110px;
+            background: #151528;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 11px;
+            color: #9A9AB5;
+        }
+        .win-stats b {
+            color: #fff;
+            font-size: 14px;
+            display: block;
+        }
+        /* ===== 通用Section ===== */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 0;
+        }
+        .section>h2 {
+            text-align: center;
+            font-size: clamp(26px, 3vw, 36px);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-bottom: 48px;
+        }
+        /* ===== 核心优势 ===== */
+        .advantage-section {
+            background: linear-gradient(180deg, #fff 0%, #F4F6FB 100%);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius-pill);
+            padding: 34px 32px 28px;
+            border: 1px solid rgba(108, 99, 255, .08);
+            box-shadow: var(--shadow);
+            transition: transform .35s, box-shadow .35s, border-color .35s;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 220px;
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, .18);
+        }
+        .advantage-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        /* ===== 精选视频 ===== */
+        .video-section {
+            background: #fff;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, .05);
+            box-shadow: var(--shadow);
+            transition: transform .35s, box-shadow .35s, border-color .35s;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 18px 40px rgba(108, 99, 255, .15);
+        }
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .video-thumbnail {
+            background: linear-gradient(135deg, #6C63FF, #FF6B6B);
+        }
+        .video-category {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, .45);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .play-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .25);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: transform .25s;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.15);
+        }
+        .video-duration {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(0, 0, 0, .6);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+        }
+        .video-info {
+            padding: 16px 18px 18px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+        .video-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-tags .tag {
+            background: #F0F2F5;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+            color: var(--text-gray);
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+        }
+        /* ===== 相关资讯 ===== */
+        .news-section {
+            background: #F4F6FB;
+        }
+        .news-section .divider {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 40px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            padding: 22px;
+            border: 1px solid rgba(0, 0, 0, .05);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            min-height: 250px;
+            transition: transform .35s, box-shadow .35s, border-color .35s;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 16px 36px rgba(108, 99, 255, .14);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 12px;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color .2s;
+        }
+        .news-link:hover {
+            color: var(--accent);
+        }
+        /* ===== FAQ ===== */
+        .faq-section {
+            background: #fff;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(0, 0, 0, .05);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .faq-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(108, 99, 255, .12);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary);
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .faq-question i {
+            font-size: 18px;
+            width: 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-q-icon {
+            margin-left: auto;
+            transition: transform .3s;
+            font-style: normal;
+            color: var(--text-gray);
+        }
+        .faq-card.open .faq-q-icon {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .5s ease;
+        }
+        .faq-answer-inner {
+            padding: 0 22px 20px;
+            line-height: 1.9;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+        .faq-answer-inner ul {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+        .faq-answer-inner li {
+            margin-bottom: 6px;
+        }
+        /* ===== 评论 ===== */
+        .comment-section {
+            background: #F4F6FB;
+        }
+        .comment-section .divider {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 40px;
+        }
+        .comment-layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+        }
+        .comment-form-wrap {
+            flex: 0 0 360px;
+            background: #fff;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+        .comment-form-wrap input,
+        .comment-form-wrap textarea {
+            width: 100%;
+            border: 1px solid #E6E8F0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 14px;
+            background: #FAFBFF;
+            transition: border-color .2s;
+        }
+        .comment-form-wrap textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .comment-form-wrap input:focus,
+        .comment-form-wrap textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+        .comment-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+        .comment-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            background: #fff;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            max-height: 720px;
+            overflow-y: auto;
+        }
+        .comment-card {
+            padding: 16px 18px;
+            border-radius: var(--radius-card);
+            background: #FAFBFF;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 0, 0, .03);
+            transition: border-color .2s;
+        }
+        .comment-card:last-child {
+            margin-bottom: 0;
+        }
+        .comment-card:hover {
+            border-color: rgba(108, 99, 255, .2);
+        }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+        .comment-user {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .comment-date {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        .comment-tag {
+            background: #F0F2F5;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 11px;
+            color: var(--text-gray);
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+        .comment-reply {
+            color: var(--primary);
+            cursor: pointer;
+        }
+        .comment-footer span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-load-more {
+            text-align: center;
+            padding: 14px 0 4px;
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+        .comment-load-more i {
+            display: block;
+            animation: bounceDown 2s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(4px);
+            }
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #1F1F2E;
+            color: rgba(255, 255, 255, .7);
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 14px;
+            z-index: 1;
+            position: relative;
+        }
+        .site-footer a {
+            color: rgba(255, 255, 255, .85);
+            text-decoration: none;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .banner-inner {
+                flex-direction: column;
+                padding-top: 40px;
+            }
+            .banner-right {
+                margin-top: 30px;
+            }
+            .comment-layout {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                flex: 1;
+                width: 100%;
+            }
+        }
+        @media (max-width: 640px) {
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-nav {
+                gap: 14px;
+            }
+            .header-nav a {
+                font-size: 13px;
+            }
+            .banner-left h1 {
+                font-size: 28px;
+            }
+            .banner {
+                padding-top: 60px;
+            }
+            .computer-window {
+                width: 100%;
+            }
+            .window-body {
+                height: 240px;
+            }
+            .win-stats {
+                width: 90px;
+                font-size: 10px;
+                padding: 10px 8px;
+            }
+            .site-header .logo-text {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle"></canvas>
+    <div class="scroll-progress" id="progress"></div>
+    <!-- 固定导航栏 -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="/">
+                <svg class="logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="38" height="38" rx="10" fill="#6C63FF"/>
+                    <path d="M12 22 L21 12 L30 22" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="21" cy="27" r="4" fill="#fff"/>
+                </svg>
+                <span class="logo-text">兔喜生活</span>
+            </a>
+            <nav class="header-nav">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">用户评论</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- 首屏 Banner -->
+        <section class="banner">
+            <div class="banner-inner">
+                <div class="banner-left">
+                    <span class="banner-tag">一站式社区生活服务</span>
+                    <h1>兔喜生活<br>让每天的生活更轻松</h1>
+                    <p class="banner-desc">快递代收、社区团购、家政洗护……
+                        <br>用最少的时间处理生活琐事，享受舒适日常。
+                    </p>
+                    <div class="banner-tags">
+                        <span>快递代收</span>
+                        <span>社区团购</span>
+                        <span>家政保洁</span>
+                        <span>洗衣洗护</span>
+                        <span>家电清洗</span>
+                        <span>数字便民</span>
+                    </div>
+                    <div class="banner-buttons">
+                        <a href="#section-advantage" class="btn-primary">立即了解</a>
+                        <a href="#section-video" class="btn-secondary">观看演示</a>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <div class="computer-window">
+                        <div class="window-top">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="window-body">
+                            <div class="win-sidebar">
+                                <div class="win-logo">🐰 兔喜</div>
+                                <div class="win-menu">首页</div>
+                                <div class="win-menu">团购</div>
+                                <div class="win-menu">家政</div>
+                                <div class="win-menu">我的</div>
+                            </div>
+                            <div class="win-main">
+                                <svg class="ring" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" stroke="#ddd" stroke-width="10" fill="none"/>
+                                    <circle cx="60" cy="60" r="50" stroke="#6C63FF" stroke-width="10" fill="none" stroke-dasharray="314" stroke-dashoffset="62.8" stroke-linecap="round"/>
+                                    <text x="60" y="55" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">85%</text>
+                                    <text x="60" y="75" text-anchor="middle" font-size="9" fill="#aaa">满意度</text>
+                                </svg>
+                            </div>
+                            <div class="win-stats">
+                                <div>已取件 <b>12.6万</b></div>
+                                <div>在途包裹 <b>3,204</b></div>
+                                <div>团购订单 <b>8,913</b></div>
+                                <div>好评率 <b>98.7%</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 核心优势 -->
+        <section id="section-advantage" class="section advantage-section">
+            <h2>为什么选择兔喜生活？</h2>
+            <p class="section-subtitle">六大核心优势，覆盖社区居民生活全部场景</p>
+            <div class="advantage-grid">
+                <article class="advantage-card">
+                    <div class="advantage-icon">📦</div>
+                    <h3>快递代收便捷</h3>
+                    <p>支持中通及主流快递包裹代收，智能柜+人工驿站双模式，取件更灵活便捷，上班族不再错过包裹。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon">🥬</div>
+                    <h3>社区团购省钱</h3>
+                    <p>源头直采新鲜果蔬，每日上新超值团购，小区门口自提，省去中间商差价，品质看得见。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon">🧹</div>
+                    <h3>家政保洁专业</h3>
+                    <p>严格筛选持证保洁师，按需定制深度清洁服务，价格透明，服务流程标准化，售后有保障。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon">👔</div>
+                    <h3>洗护服务省心</h3>
+                    <p>线上预约即可完成送洗，专业洗护工厂处理，全程物流跟踪，衣物更安全，取送门口完成。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon">💡</div>
+                    <h3>家电清洗安心</h3>
+                    <p>高温高压深度清洁，覆盖空调、油烟机、洗衣机等，让家用电器焕然一新，使用更放心。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon">🏫</div>
+                    <h3>数字便民全能</h3>
+                    <p>水电缴费、城市服务、社区公告等功能整合，一部手机轻松搞定日常琐事，老年用户也能快速上手。</p>
+                </article>
+            </div>
+        </section>
+        <!-- 精选视频 -->
+        <section id="section-video" class="section video-section">
+            <h2>精选视频 <span style="color: #6C63FF;">指南</span></h2>
+            <p class="section-subtitle">一镜到底，带你体验兔喜生活的真实魅力</p>
+            <div class="video-grid">
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #4FACFE, #6C63FF);">
+                        <span class="video-category">📚 新手指南</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">03:25</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">兔喜生活新用户怎么用？智能快递代收全流程演示</h3>
+                        <p class="video-desc">从下载App到扫码取件，3分钟完成一次无缝代收体验。</p>
+                        <div class="video-meta"><span>👁 12.8万</span><span>👍 3560</span></div>
+                        <div class="video-tags"><span class="tag-video">新手</span><span class="tag">快递代收</span><span class="tag">热门</span></div>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #43C6AC, #191654);">
+                        <span class="video-category">🛒 好物实测</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">05:41</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">社区团购也太划算！兔喜生活果蔬生鲜开箱测评</h3>
+                        <p class="video-desc">现场开箱当日团购的草莓、黄瓜、土鸡蛋，看看新鲜度如何。</p>
+                        <div class="video-meta"><span>👁 8.3万</span><span>👍 2120</span></div>
+                        <div class="video-tags"><span class="tag-video">团购推荐</span><span class="tag">好物</span><span class="tag">生活</span></div>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #F5576C, #F093FB);">
+                        <span class="video-category">🏠 深度评测</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">08:12</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">90㎡全屋深度保洁全记录！兔喜家政服务真实体验</h3>
+                        <p class="video-desc">两位保洁师4小时全屋清洁，油烟机、卫生间、地板等细节全记录。</p>
+                        <div class="video-meta"><span>👁 15.6万</span><span>👍 4800</span></div>
+                        <div class="video-tags"><span class="tag-video">家政服务</span><span class="tag">深度评测</span></div>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #0ba360, #3cba92);">
+                        <span class="video-category">📦 实用技巧</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">02:15</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">兔喜生活智能快递柜使用指南：取件寄件一招搞定</h3>
+                        <p class="video-desc">刷脸取件、一键寄件、超期查询，这些隐藏功能你都知道吗？</p>
+                        <div class="video-meta"><span>👁 6.7万</span><span>👍 1850</span></div>
+                        <div class="video-tags"><span class="tag-video">教程</span><span class="tag">智能柜</span></div>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #ee9ca7, #ffdde1);">
+                        <span class="video-category">🎙 人物访谈</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">10:08</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">对话兔喜生活片区合伙人：月入过万的社区生意经</h3>
+                        <p class="video-desc">片区合伙人亲述如何运营驿站、社群拼团和家政的实战经验。</p>
+                        <div class="video-meta"><span>👁 21.4万</span><span>👍 6900</span></div>
+                        <div class="video-tags"><span class="tag-video">合伙人</span><span class="tag">人物访谈</span></div>
+                    </div>
+                </article>
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #36d1dc, #5b86e5);">
+                        <span class="video-category">✨ 新版体验</span>
+                        <span class="play-btn">▶</span>
+                        <span class="video-duration">04:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">兔喜生活App 2026新功能体验：社区团购+家政预约</h3>
+                        <p class="video-desc">全新改版界面曝光，团购频道上线、家政一键预约体验流畅。</p>
+                        <div class="video-meta"><span>👁 9.2万</span><span>👍 2680</span></div>
+                        <div class="video-tags"><span class="tag-video">新版功能</span><span class="tag">体验</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- 相关资讯 -->
+        <section id="section-news" class="section news-section">
+            <h2>相关资讯</h2>
+            <p class="section-subtitle">兔喜生活最新动态，第一时间掌握</p>
+            <div class="divider"></div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">2026-05-20</div>
+                    <h3 class="news-title">兔喜生活正式进驻杭州300个社区，日均单量突破50万件</h3>
+                    <p class="news-summary">兔喜生活近期加速拓展社区网点，提供快件代收与团购自提一站式服务，用户在家门口即可享受便利。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-05-12</div>
+                    <h3 class="news-title">兔喜生活小程序更新：新增商品到货提醒和小区切换功能</h3>
+                    <p class="news-summary">最新版本优化了首页加载速度和定位精准度，并支持多小区地址管理，切区购物更方便。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-28</div>
+                    <h3 class="news-title">兔喜生活携手本地供销社，推出产地直供初夏水果节</h3>
+                    <p class="news-summary">本次合作覆盖12款时令水果，预计为社区居民节省约15%的生活采购成本，产地直发更新鲜。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-15</div>
+                    <h3 class="news-title">兔喜生活启动"社区合伙人计划2.0"，开放前100个免费加盟名额</h3>
+                    <p class="news-summary">新计划提供装修补贴和流量扶持，降低创业者加入门槛，有意向的居民可在线申请。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-03-30</div>
+                    <h3 class="news-title">兔喜生活五周年庆典：全城市民可抢58元优惠券包</h3>
+                    <p class="news-summary">活动期间，用户可通过App首页领取包含团购券、洗护券、家政券在内的福利，每人限领一份。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-03-21</div>
+                    <h3 class="news-title">兔喜生活智能快递柜已完成全国10万格口布局</h3>
+                    <p class="news-summary">新版柜机支持刷脸取件、暖通灯照明，并加入防夹手安全检测模块，服务体验全面提升。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </section>
+        <!-- 常见问题 -->
+        <section id="section-faq" class="section faq-section">
+            <h2>常见问题</h2>
+            <p class="section-subtitle">关于兔喜生活，你想知道的全在这里</p>
+            <div class="faq-list">
+                <div class="faq-card open">
+                    <button class="faq-question">
+                        <i>🔍</i>兔喜生活快递代收是免费的吗？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>个人用户在中通快递网点代收包裹全部免费，不收取保管费。</li>
+                                <li>如果在智能快件柜中存放超过24小时，会收取1元/天的超期占用费。</li>
+                                <li>代收服务适配中通、圆通、申通、韵达等主流快递公司包裹。</li>
+                                <li>寄件服务按照实际重量和距离计费，线上支付更优惠。</li>
+                                <li>代收后用户会收到短信和App推送双重取件提醒。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <button class="faq-question">
+                        <i>🛒</i>兔喜生活的社区团购如何提货？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>每日16:00前下单，次日10:00后即可在所选网点提货。</li>
+                                <li>提货码在App订单详情页生成，可出示给店员核销。</li>
+                                <li>如果临时不能前往，可申请改到次日提货，但需在48小时内完成。</li>
+                                <li>生鲜食品支持冷柜暂存，确保提货时的新鲜度。</li>
+                                <li>超过3天未提货的订单会自动退款，款项原路返回。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <button class="faq-question">
+                        <i>🧽</i>家政保洁服务怎么预约？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>打开兔喜生活App，进入家政服务页面选择需要的服务项目。</li>
+                                <li>选择时间和地址后系统自动匹配附近专业保洁师。</li>
+                                <li>保洁师会提前电话确认，并按预约时间准时上门。</li>
+                                <li>服务完成后在线支付，支持支付宝、微信和余额支付。</li>
+                                <li>如对服务不满意，可在24小时内申请一次免责返工。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <button class="faq-question">
+                        <i>🤝</i>成为兔喜生活合伙人需要哪些条件？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>拥有20平米以上的固定营业场地，社区底商优先。</li>
+                                <li>认可中通服务标准，愿接受总部统一运营培训。</li>
+                                <li>前6个月不产生强制KPI，但需保持每月至少800件代收量。</li>
+                                <li>装修和硬件费用由总部提供部分补贴，实际投入门槛较低。</li>
+                                <li>正式运营后可获得团购佣金、寄件奖励等多渠道收入。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <button class="faq-question">
+                        <i>👕</i>兔喜生活洗衣服务支持哪些品类？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>支持日常衣物、羽绒服、大衣、毛毯和窗帘清洗。</li>
+                                <li>下单后使用专用防水袋打包，可选择上门取件。</li>
+                                <li>清洗由专业工厂完成，并采用环保洗涤剂。</li>
+                                <li>衣物送回时带有防尘袋，可查看全流程服务照片。</li>
+                                <li>若清洗过程中出现损坏，按洗涤声明约定进行赔付。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-card">
+                    <button class="faq-question">
+                        <i>💬</i>使用兔喜生活App遇到问题如何联系客服？<span class="faq-q-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>在App"我的"页面点击在线客服，工作时间9:00-21:00。</li>
+                                <li>拨打官方客服热线400-888-8888，提供7×14小时人工服务。</li>
+                                <li>通过小程序"问题反馈"提交工单，48小时内短信回复。</li>
+                                <li>社区网点店长也可以协助处理包裹和团购类问题。</li>
+                                <li>关注兔喜生活微信公众号可直接留言，客服会自动应答。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 评论留言 -->
+        <section id="section-comment" class="section comment-section">
+            <h2>用户评论</h2>
+            <p class="section-subtitle">听听来自社区居民的真实声音</p>
+            <div class="divider"></div>
+            <div class="comment-layout">
+                <div class="comment-form-wrap">
+                    <input type="text" placeholder="你的昵称" maxlength="12">
+                    <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button class="comment-submit">↑ 发布留言</button>
+                </div>
+                <div class="comment-list-wrap">
+                    <!-- 评论卡片 -->
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍓</span><span class="comment-user">果冻布丁</span><span class="comment-date">2026-03-15 08:45</span></div>
+                        <div class="comment-tag">热门</div>
+                        <p class="comment-text">快递代收太方便了！下班回家顺手取件，再也不用排队等驿站开门了。赞赞赞！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 325</span><span>💬 12</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">👩</span><span class="comment-user">Lucky妈咪</span><span class="comment-date">2026-03-15 07:32</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">团购的生鲜啥时候上线更多品类呀？希望下回有智利车厘子和榴莲！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 189</span><span>💬 8</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">📱</span><span class="comment-user">数码豹</span><span class="comment-date">2026-03-15 06:58</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">小程序版本更新后流畅不少，但希望增加深色模式，晚上打开不刺眼。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 76</span><span>💬 3</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐱</span><span class="comment-user">我是小王</span><span class="comment-date">2026-03-14 22:41</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">给兔喜的智能柜提个建议：有些老旧小区柜格偏少，高峰期要跑好几个地方才能投柜。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 198</span><span>💬 21</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌸</span><span class="comment-user">桐桐妈</span><span class="comment-date">2026-03-14 21:17</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">家政阿姨做事麻利仔细，地板拖得发亮，下次还会回购！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 456</span><span>💬 17</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌷</span><span class="comment-user">爱生活的lily</span><span class="comment-date">2026-03-14 20:05</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">第一次用兔喜的洗衣服务，比洗衣店便宜一半，洗完叠好送回来，太满意了。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 329</span><span>💬 25</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌊</span><span class="comment-user">浪里小白龙</span><span class="comment-date">2026-03-14 19:22</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">有人一起团购水果吗？我们小区拼单两箱可再减10元。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 53</span><span>💬 42</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🔧</span><span class="comment-user">数码小当家</span><span class="comment-date">2026-03-14 18:39</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">那个家电清洗的师傅说油烟机要深度拆洗，果然整个厨房都清爽了，技术很专业。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 512</span><span>💬 13</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🧱</span><span class="comment-user">搬砖小张</span><span class="comment-date">2026-03-14 17:44</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">希望兔喜也开通废品回收预约，阳台北边堆了好几个快递纸箱…</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 267</span><span>💬 9</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍓</span><span class="comment-user">美汐</span><span class="comment-date">2026-03-14 16:20</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">兔喜社区团购的草莓真的比超市新鲜！酸甜口，孩子特别爱吃。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 890</span><span>💬 31</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐰</span><span class="comment-user">大眼仔</span><span class="comment-date">2026-03-14 15:13</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">对比了几个平台，还是兔喜的取件提醒做得好，微信+短信双提醒从不漏。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 156</span><span>💬 6</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">📦</span><span class="comment-user">图图耶哦</span><span class="comment-date">2026-03-14 14:55</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">楼下就是兔喜驿站，取快递走两分钟就到，幸福感飙升！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 402</span><span>💬 14</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">😊</span><span class="comment-user">苏苏不是酥</span><span class="comment-date">2026-03-14 13:40</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">感觉人工客服回复有点慢啊，昨晚问的事今天早上才收到答复，希望优化下。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 84</span><span>💬 19</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍵</span><span class="comment-user">大叔爱喝茶</span><span class="comment-date">2026-03-14 12:26</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">代收不收费这点真心好，不比某些平台这费那费的，中通格局大。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 178</span><span>💬 5</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐠</span><span class="comment-user">小鱼鱼</span><span class="comment-date">2026-03-14 11:35</span></div>
+                        <div class="comment-tag">热门</div>
+                        <p class="comment-text">兔喜新开通了宠物洗护？我在社群看到的，是只限部分城市吗？</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 235</span><span>💬 28</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐻</span><span class="comment-user">圆滚滚</span><span class="comment-date">2026-03-14 10:49</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">师傅上门装快递柜的时候看了一会，防夹手设计蛮细心的，适合有孩子的家庭。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 345</span><span>💬 7</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍏</span><span class="comment-user">苹子</span><span class="comment-date">2026-03-14 09:30</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">保洁服务可以选指定的阿姨吗？最近固定的那个做得很细致，不想换人。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 210</span><span>💬 12</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🦖</span><span class="comment-user">小恐龙阿鸣</span><span class="comment-date">2026-03-14 08:44</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">团购的麻阳冰糖橙个头均匀，甜度很在线，已经开始期待下次了。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 178</span><span>💬 4</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌙</span><span class="comment-user">睡不醒的兔</span><span class="comment-date">2026-03-13 23:27</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">线下门店的标识能不能做得更醒目点？新小区业主都找不到网点位置。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 96</span><span>💬 10</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">📻</span><span class="comment-user">陈年旧事</span><span class="comment-date">2026-03-13 22:18</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">建议增加余额支付优惠，这样充值用户享受更多福利，平台留客也划算。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 132</span><span>💬 8</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🏘</span><span class="comment-user">老王的邻居</span><span class="comment-date">2026-03-13 21:02</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">快递柜取件后一键报修功能能不能快一点？上次柜门卡住了没人修。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 78</span><span>💬 6</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍑</span><span class="comment-user">小胖桃</span><span class="comment-date">2026-03-13 20:31</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">兔喜的积分商城可以兑换什么呢？攒了好多积分不知道去哪用！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 245</span><span>💬 14</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🥤</span><span class="comment-user">凉白开</span><span class="comment-date">2026-03-13 19:12</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">中通快递派件到兔喜和放菜鸟，是不是哪个离得近就投哪个？有区分的吗？</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 102</span><span>💬 18</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🥬</span><span class="comment-user">菜菜呀</span><span class="comment-date">2026-03-13 18:23</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">帮老妈预约了全屋深度保洁，两个阿姨干了四小时，窗户玻璃都擦亮了。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 523</span><span>💬 16</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌳</span><span class="comment-user">木木三</span><span class="comment-date">2026-03-13 17:55</span></div>
+                        <div class="comment-tag">热门</div>
+                        <p class="comment-text">看到广告说兔喜生活节有秒杀，有人抢到50元券了吗？我总错过…</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 467</span><span>💬 33</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🎒</span><span class="comment-user">是卡卡呀</span><span class="comment-date">2026-03-13 16:47</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">手机号换绑流程需要简化！建议支持实脸认证，不然去网点弄太麻烦。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 88</span><span>💬 9</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🧀</span><span class="comment-user">蓝色起司</span><span class="comment-date">2026-03-13 15:30</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">团购买菜送到自提点，时间不太灵活，可以增加一个“晚间延时柜”吗？</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 180</span><span>💬 22</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌌</span><span class="comment-user">灵灵七</span><span class="comment-date">2026-03-13 14:12</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">兔喜洗衣的物流更新比淘宝还勤，洗到哪一环节都看得见，安心。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 367</span><span>💬 11</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🦌</span><span class="comment-user">小鹿斑比</span><span class="comment-date">2026-03-13 13:48</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">有些快递员不打电话直接放柜子，用户体验难免打折，APP里能设置“必须电话确认”就好了。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 610</span><span>💬 44</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐜</span><span class="comment-user">蚂蚁上树</span><span class="comment-date">2026-03-13 12:36</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">我们小区门口那个兔喜，老板娘服务态度特别好，退货寄件都找她。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 289</span><span>💬 15</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🐟</span><span class="comment-user">七秒鱼</span><span class="comment-date">2026-03-13 11:20</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">听说第二批站点要加自助寄件桶？蹲一个，每次寄件都排队太难受。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 148</span><span>💬 7</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌸</span><span class="comment-user">梅子小姐</span><span class="comment-date">2026-03-13 10:45</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">团购抽纸、垃圾袋这些日用品比超市便宜不少，用了小半年了，质量没毛病。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 198</span><span>💬 5</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">👨</span><span class="comment-user">白衣渡江</span><span class="comment-date">2026-03-13 09:32</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">建议兔喜App支持“家庭账号”，这样我还可以顺便帮爸妈收件、查看团购。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 224</span><span>💬 18</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌙</span><span class="comment-user">夜风</span><span class="comment-date">2026-03-13 08:18</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">客服响应速度如果能提升到分钟级就牛了，毕竟大部分问题都很简单。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 76</span><span>💬 6</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">👒</span><span class="comment-user">草帽少年</span><span class="comment-date">2026-03-12 23:15</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">第一次知道兔喜是中通旗下的，难怪快递收发很稳，果然是亲儿子。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 430</span><span>💬 21</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">😺</span><span class="comment-user">喵了个咪</span><span class="comment-date">2026-03-12 22:04</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">家电清洗的师傅自带鞋套和防水垫，干活前会把周围盖起来，细节满分。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 356</span><span>💬 9</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">❄️</span><span class="comment-user">雪球</span><span class="comment-date">2026-03-12 21:14</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">如果开放夜间自提时段就更完美，加班族19点下班回去柜子已经满了。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 512</span><span>💬 27</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🥝</span><span class="comment-user">阿乐</span><span class="comment-date">2026-03-12 20:22</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">买过兔喜的猕猴桃和红心火龙果，品质稳定，坏果包赔是真的，申请就退。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 268</span><span>💬 11</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">📦</span><span class="comment-user">小杨V</span><span class="comment-date">2026-03-12 19:46</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">快递代收的退换货流程啥时候能在线完成？现在还要拿去网点扫码才创建单号。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 143</span><span>💬 16</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍊</span><span class="comment-user">橙子味</span><span class="comment-date">2026-03-12 18:08</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">希望兔喜增加鲜花绿植的团购！过节买花不用跑花店，还便宜。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 99</span><span>💬 5</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">💪</span><span class="comment-user">铁憨憨</span><span class="comment-date">2026-03-12 17:42</span></div>
+                        <div class="comment-tag">热门</div>
+                        <p class="comment-text">兔喜服务站的积分能直接抵扣代收超期费不？剩几分余额有点尴尬哈哈。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 234</span><span>💬 20</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍌</span><span class="comment-user">香蕉牛奶</span><span class="comment-date">2026-03-12 16:55</span></div>
+                        <div class="comment-tag">理性</div>
+                        <p class="comment-text">建议在预约家政的时候能看保洁师的评价列表而不是只给总分，可信度更高。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 175</span><span>💬 8</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍙</span><span class="comment-user">sunny饭团</span><span class="comment-date">2026-03-12 15:34</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">什么时候开通外卖跑腿服务？既然有社区网点，闲着也是闲着，跑腿很顺路。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 390</span><span>💬 35</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🥧</span><span class="comment-user">香芋派</span><span class="comment-date">2026-03-12 14:10</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">团购的那批东北珍珠米煮出来油亮亮的，嚼劲刚好，下回再回购！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 302</span><span>💬 4</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🤓</span><span class="comment-user">请叫我机灵小不懂</span><span class="comment-date">2026-03-12 13:22</span></div>
+                        <div class="comment-tag">热议</div>
+                        <p class="comment-text">我爸在App上学会了使用优惠券，感叹现在买米买油太方便，比我操作还6。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 410</span><span>💬 13</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">✏️</span><span class="comment-user">小新同学</span><span class="comment-date">2026-03-12 12:47</span></div>
+                        <div class="comment-tag">观点</div>
+                        <p class="comment-text">智能柜“暂存转人工”功能什么时候上线？有次柜满了转人工等了10分钟。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 118</span><span>💬 9</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍋</span><span class="comment-user">柠檬不萌</span><span class="comment-date">2026-03-12 11:53</span></div>
+                        <div class="comment-tag">讨论</div>
+                        <p class="comment-text">兔喜公众号推送的早报挺好，还能顺便领券，不过希望能自行开关推送频率。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 88</span><span>💬 7</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🌱</span><span class="comment-user">土土</span><span class="comment-date">2026-03-12 10:31</span></div>
+                        <div class="comment-tag">精彩</div>
+                        <p class="comment-text">取件时快递上有了“扫码免费领环保袋”，这波环保操作很拉好感！</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 276</span><span>💬 12</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">📚</span><span class="comment-user">木子李</span><span class="comment-date">2026-03-12 09:17</span></div>
+                        <div class="comment-tag">催更</div>
+                        <p class="comment-text">希望在App里直接显示菜谱，买的菜可以推荐几种做法，顺便带火生鲜销量。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 156</span><span>💬 14</span></div>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-head"><span class="comment-avatar">🍒</span><span class="comment-user">樱桃丸子</span><span class="comment-date">2026-03-12 08:49</span></div>
+                        <div class="comment-tag">好评</div>
+                        <p class="comment-text">上次回老家一周，快递在柜子超期了，客服说首次可以免掉超期费，贴心。</p>
+                        <div class="comment-footer"><span class="comment-reply">回复</span><span>👍 334</span><span>💬 10</span></div>
+                    </div>
+                    <div class="comment-load-more">向下滚动查看更多留言<i>↓</i></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <p>© 2026 兔喜生活 · 中通快递旗下社区生活服务平台</p>
+        <p style="margin-top:6px;font-size:13px;color:rgba(255,255,255,.45);">本站为演示页面，部分数据来源于公开测试。如有疑问请联系客服。</p>
+    </footer>
+    <!-- 脚本 -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particle');
+            const ctx = canvas.getContext('2d');
+            let w, h, particles = [];
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            const colors = ['rgba(108,99,255,.4)', 'rgba(255,107,107,.25)', 'rgba(255,255,255,.35)'];
+            class P {
+                constructor() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.r = Math.random() * 3 + 1;
+                    this.vx = (Math.random() - .5) * .4;
+                    this.vy = (Math.random() - .5) * .4;
+                    this.c = colors[Math.floor(Math.random() * colors.length)];
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > w) this.vx *= -1;
+                    if (this.y < 0 || this.y > h) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = this.c;
+                    ctx.fill();
+                }
+            }
+            for (let i = 0; i < 40; i++) particles.push(new P());
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => { p.update();
+                    p.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+        // ===== 滚动进度条 =====
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', function() {
+            const st = document.documentElement.scrollTop;
+            const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            progress.style.width = (sh > 0 ? (st / sh * 100) : 0) + '%';
+        });
+        // ===== FAQ手风琴 =====
+        document.querySelectorAll('.faq-card').forEach(function(card, index) {
+            const btn = card.querySelector('.faq-question');
+            const answer = card.querySelector('.faq-answer');
+            if (card.classList.contains('open')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+            btn.addEventListener('click', function() {
+                const isOpen = card.classList.contains('open');
+                document.querySelectorAll('.faq-card').forEach(function(c) {
+                    c.classList.remove('open');
+                    c.querySelector('.faq-answer').style.maxHeight = '0';
+                });
+                if (!isOpen) {
+                    card.classList.add('open');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+        // ===== 评论提交 =====
+        document.querySelector('.comment-submit').addEventListener('click', function() {
+            const name = document.querySelector('.comment-form-wrap input').value.trim();
+            const text = document.querySelector('.comment-form-wrap textarea').value.trim();
+            if (!name || !text) { alert('请填写昵称和留言内容'); return; }
+            const list = document.querySelector('.comment-list-wrap');
+            const card = document.createElement('div');
+            card.className = 'comment-card';
+            card.innerHTML = '<div class="comment-head"><span class="comment-avatar">🙂</span><span class="comment-user">' +
+                name + '</span><span class="comment-date">刚刚</span></div><div class="comment-tag">热议</div><p class="comment-text">' +
+                text + '</p><div class="comment-footer"><span class="comment-reply">回复</span><span>👍 0</span><span>💬 0</span></div>';
+            list.insertBefore(card, list.querySelector('.comment-load-more'));
+            document.querySelector('.comment-form-wrap input').value = '';
+            document.querySelector('.comment-form-wrap textarea').value = '';
+        });
+    </script>
+    <!-- 结构化数据：FAQPage -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "兔喜生活快递代收是免费的吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "个人用户在中通快递网点代收包裹全部免费，不收取保管费。如果在智能快件柜中存放超过24小时，会收取1元/天的超期占用费。代收服务适配中通、圆通、申通、韵达等主流快递公司包裹。寄件服务按照实际重量和距离计费，线上支付更优惠。代收后用户会收到短信和App推送双重取件提醒。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "兔喜生活的社区团购如何提货？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "每日16:00前下单，次日10:00后即可在所选网点提货。提货码在App订单详情页生成，可出示给店员核销。如果临时不能前往，可申请改到次日提货，但需在48小时内完成。生鲜食品支持冷柜暂存，确保提货时的新鲜度。超过3天未提货的订单会自动退款，款项原路返回。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "家政保洁服务怎么预约？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "打开兔喜生活App，进入家政服务页面选择需要的服务项目。选择时间和地址后系统自动匹配附近专业保洁师。保洁师会提前电话确认，并按预约时间准时上门。服务完成后在线支付，支持支付宝、微信和余额支付。如对服务不满意，可在24小时内申请一次免责返工。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "成为兔喜生活合伙人需要哪些条件？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "拥有20平米以上的固定营业场地，社区底商优先。认可中通服务标准，愿接受总部统一运营培训。前6个月不产生强制KPI，但需保持每月至少800件代收量。装修和硬件费用由总部提供部分补贴，实际投入门槛较低。正式运营后可获得团购佣金、寄件奖励等多渠道收入。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "兔喜生活洗衣服务支持哪些品类？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "支持日常衣物、羽绒服、大衣、毛毯和窗帘清洗。下单后使用专用防水袋打包，可选择上门取件。清洗由专业工厂完成，并采用环保洗涤剂。衣物送回时带有防尘袋，可查看全流程服务照片。若清洗过程中出现损坏，按洗涤声明约定进行赔付。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "使用兔喜生活App遇到问题如何联系客服？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "在App'我的'页面点击在线客服，工作时间9:00-21:00。拨打官方客服热线400-888-8888，提供7×14小时人工服务。通过小程序'问题反馈'提交工单，48小时内短信回复。社区网点店长也可以协助处理包裹和团购类问题。关注兔喜生活微信公众号可直接留言，客服会自动应答。"
+                }
+            }]
+        }
+    </script>
+    <!-- 结构化数据：VideoObject -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "兔喜生活精选视频合集",
+            "description": "兔喜生活功能演示、社区团购测评、家政服务记录等精选视频。",
+            "thumbnailUrl": "https://www.tuxilife.cn/video-cover.jpg",
+            "uploadDate": "2026-03-15",
+            "publisher": {
+                "@type": "Organization",
+                "name": "兔喜生活"
+            },
+            "hasPart": [{
+                "@type": "Clip",
+                "name": "兔喜生活新用户怎么用？智能快递代收全流程演示",
+                "startOffset": 0,
+                "endOffset": 205,
+                "url": "https://www.tuxilife.cn/video/demo"
+            }, {
+                "@type": "Clip",
+                "name": "社区团购也太划算！兔喜生活果蔬生鲜开箱测评",
+                "startOffset": 0,
+                "endOffset": 341,
+                "url": "https://www.tuxilife.cn/video/tuangou"
+            }, {
+                "@type": "Clip",
+                "name": "90㎡全屋深度保洁全记录！兔喜家政服务真实体验",
+                "startOffset": 0,
+                "endOffset": 492,
+                "url": "https://www.tuxilife.cn/video/jiazheng"
+            }, {
+                "@type": "Clip",
+                "name": "兔喜生活智能快递柜使用指南",
+                "startOffset": 0,
+                "endOffset": 135,
+                "url": "https://www.tuxilife.cn/video/kuidi"
+            }, {
+                "@type": "Clip",
+                "name": "对话兔喜生活片区合伙人",
+                "startOffset": 0,
+                "endOffset": 608,
+                "url": "https://www.tuxilife.cn/video/hehuoren"
+            }, {
+                "@type": "Clip",
+                "name": "兔喜生活App 2026新功能体验",
+                "startOffset": 0,
+                "endOffset": 260,
+                "url": "https://www.tuxilife.cn/video/xinban"
+            }]
+        }
+    </script>
+    <!-- 结构化数据：Article -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://www.tuxilife.cn/"
+            },
+            "headline": "兔喜生活：一站式社区生活服务平台",
+            "description": "兔喜生活是中通快递旗下的数字化社区生活服务平台，提供快递代收、社区团购、家政服务等便民服务。",
+            "author": {
+                "@type": "Organization",
+                "name": "兔喜生活"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "兔喜生活"
+            },
+            "datePublished": "2026-03-15",
+            "dateModified": "2026-03-15",
+            "articleSection": ["兔喜生活进驻杭州300个社区，日均单量突破50万件", "兔喜生活小程序更新：新增到货提醒和小区切换功能"],
+            "about": "兔喜生活"
+        }
+    </script>
+</body>
+</html>
